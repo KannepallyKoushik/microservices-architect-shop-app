@@ -4,13 +4,13 @@ zuul:
   routes:
     offer:
       path: /offer/**
-      url: http://host.docker.internal:1001/api/v1
+      url: http://${OFFER_SERVICE}:${OFFER_SERVICE_PORT}/api/v1
     shoe:
       path: /shoe/**
-      url: http://host.docker.internal:1002/api/v1
+      url: http://${SHOE_SERVICE}:${SHOE_SERVICE_PORT}/api/v1
     wishlist:
       path: /wishlist/**
-      url: http://host.docker.internal:1003
+      url: http://${WISHLIST_SERVICE}:${WISHLIST_SERVICE_PORT}/
     cart:
       path: /cart/**
-      url: http://host.docker.internal:1004/api/v1
+      url: http://${CART_SERVICE}:${CART_SERVICE_PORT}/api/v1

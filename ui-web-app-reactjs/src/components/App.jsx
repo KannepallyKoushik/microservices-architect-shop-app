@@ -6,9 +6,11 @@ const App = () => {
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
   const [displayData, setDisplayData] = useState({url:''})
+  const API_GATEWAY_HOST = process.env.APIGatewayIP
+  const API_GATEWAY_PORT = process.env.APIGatewayPort || 9999
 
   const handleApiCall = async (e) => {
-    const url = 'http://localhost:9999/'+e.target.name;
+    const url = `http://${API_GATEWAY_HOST}:${API_GATEWAY_PORT}/${e.target.name}`;
     displayData.url=url
     let options = {}
       try {
